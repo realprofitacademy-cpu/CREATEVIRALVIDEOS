@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crearvideoviral · Haz reels virales con IA</title>
+<meta property="og:title" content="Tu IA hace los reels. Tú solo los subes.">
+<meta property="og:description" content="La carpeta .claude para que tu IA haga reels explicativos 3D: guion, voz, animación y subtítulos. 29 €, pago único.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crearvideoviral">
+<meta property="og:image" content="https://crearvideoviral.com/img/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crearvideoviral: tu IA hace los reels, tú solo los subes">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://crearvideoviral.com/">
+<link rel="canonical" href="https://crearvideoviral.com/">
+<meta name="description" content="La carpeta .claude de Crearvideoviral: tu IA hace reels explicativos 3D con guion, voz, animación y subtítulos. Descarga inmediata.">
+<link rel="icon" href="img/favicon.png">
+<meta name="theme-color" content="#0f1115">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f4; --card:#fff; --ink:#0f1115; --mut:#5d646d; --dim:#8b929a; --line:#e7e8e6; --line2:#d6d9dc;
+  --acc:#ffc83d; --acc2:#ffb800; --acc-ink:#1a1405; --ok:#14a44d; --okbg:#e8f7ee; --hot:#ff5a1f;
+  --navy:#101820; --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:84px}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.sec{padding:56px 0}
+.sec h2{font-size:clamp(28px,7vw,44px);text-align:center}
+.sec .sub{color:var(--mut);text-align:center;max-width:520px;margin:10px auto 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;border-radius:14px;font-weight:700;font-size:17px;border:0;cursor:pointer;width:100%;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--acc);color:var(--acc-ink);box-shadow:0 8px 22px -10px rgba(255,170,0,.9)}
+.btn-p:hover{background:var(--acc2)}
+.btn-d{background:var(--ink);color:#fff}
+.stars{color:#f5a400;letter-spacing:1px}
+@keyframes pp{0%{box-shadow:0 0 0 0 rgba(255,200,61,.6)}70%{box-shadow:0 0 0 18px rgba(255,200,61,0)}100%{box-shadow:0 0 0 0 rgba(255,200,61,0)}}
+
+/* stats strip */
+.strip{background:var(--ink);color:#fff;padding:22px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}
+.strip b{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(24px,6vw,36px);font-weight:900;letter-spacing:-.04em;color:var(--acc)}
+.strip span{font-size:12.5px;color:#c4c9cf}
+
+/* packs */
+.packs{display:grid;gap:16px;margin-top:28px}
+.packs{max-width:560px;margin-left:auto;margin-right:auto}
+.pack{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;transition:border-color .2s,box-shadow .2s}
+.pack.sel{border-color:var(--ink);box-shadow:0 18px 40px -24px rgba(15,17,21,.5)}
+.pack .flag{position:absolute;top:-12px;left:16px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px}
+.pack .flag.hot{background:var(--hot)}
+.pack .flag.bf{background:#000;color:#ffd84d;letter-spacing:.04em}
+.pk-price s{color:var(--mut)}
+.pk-top{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:start}
+.pk-img{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:9/16;background:#000}
+.pk-img img,.pk-img video{width:100%;height:100%;object-fit:cover;display:block}
+button.pk-img{border:0;padding:0;cursor:pointer;width:100%}
+.pk-img.sw{touch-action:pan-x pan-y}
+.sw-t{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sw-t::-webkit-scrollbar{display:none}
+.sw-s{flex:0 0 100%;height:100%;scroll-snap-align:center;border:0;padding:0;background:#000;position:relative;cursor:pointer}
+.sw-s video{width:100%;height:100%;object-fit:cover;display:block}
+.sw-s .vw{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px}
+.pk-img.sw .dots{left:0;right:0;justify-content:center;bottom:8px;pointer-events:none}
+.pk-img.sw .dots i{width:5px;height:5px}
+.pk-img .dots{position:absolute;left:8px;bottom:12px;display:flex;gap:4px}
+.pk-img .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+.pk-img .dots i.on{background:#fff}
+.vbox{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.92);display:none;place-items:center;padding:16px}
+.vbox.on{display:grid}
+.vbox video{max-height:86vh;max-width:100%;border-radius:14px;background:#000}
+.vbox .x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#111;font-size:20px;cursor:pointer}
+.pk-img .pi{position:absolute;inset:auto 6px 6px auto;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:11px}
+.pk-name{font-family:"Inter Tight",sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.15}
+.pk-desc{color:var(--mut);font-size:14px;margin-top:4px}
+.pk-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:10px}
+.pk-price b{white-space:nowrap}
+.pk-price b{font-family:"Inter Tight",sans-serif;font-size:34px;font-weight:900;letter-spacing:-.04em}
+.pk-price span{color:var(--mut);font-size:13px}
+.radio{position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center}
+.pack.sel .radio{border-color:var(--ink);background:var(--ink)}
+.pack.sel .radio::after{content:"";width:9px;height:9px;border-radius:50%;background:#fff}
+.pk-list{list-style:none;margin:14px 0 4px;display:grid;gap:7px;font-size:14.5px}
+.pk-list li{display:flex;gap:9px}
+.pk-list li::before{content:"✓";color:#fff;background:var(--ok);width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none;margin-top:2px}
+.stock{margin-top:12px;background:var(--okbg);border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;color:#0d5c2c}
+.stock .sb{height:6px;background:rgba(20,164,77,.2);border-radius:6px;margin-top:6px;overflow:hidden}
+.stock .sb i{display:block;height:100%;width:30%;background:var(--ok);border-radius:6px}
+.pack .btn{margin-top:14px}
+.pk-app{background:linear-gradient(160deg,#16242c,#0b1418 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#efe8e0;font-family:"Inter Tight",sans-serif;text-align:center;padding:6px}
+.pk-app .ap-luna{font-size:26px;line-height:1}
+.pk-app .ap-hora{font-weight:900;font-size:20px;letter-spacing:-.03em}
+.pk-app .ap-txt{font-size:10px;color:#b8c1c9;font-weight:600}
+.pk-app .ap-btn{margin-top:6px;background:var(--acc);color:var(--acc-ink);font-size:9px;font-weight:900;letter-spacing:.06em;border-radius:6px;padding:4px 7px}
+.pack{cursor:pointer}
+.req{font-size:12.5px;color:var(--dim);margin-top:10px}
+.pack .pk-name{padding-right:30px}
+/* Escritorio: las dos versiones una al lado de la otra, misma altura y botones alineados abajo */
+@media(min-width:900px){.packs{max-width:1000px;grid-template-columns:1fr 1fr;align-items:stretch;gap:22px}.pack{display:flex;flex-direction:column;padding:20px}.pack .pk-list{flex:1}.pack .req{min-height:3em}}
+.pk-more{display:block;text-align:center;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* carousel */
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 18px 8px;margin:0 -18px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.rc{flex:0 0 42%;max-width:190px;scroll-snap-align:start}
+@media(min-width:900px){.rc{flex-basis:15.5%}}
+.rc .im{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#111}
+.rc img{width:100%;height:100%;object-fit:cover}
+.rc .v{position:absolute;left:0;right:0;bottom:0;padding:22px 9px 8px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-weight:800;font-size:15px}
+.rc .t{font-size:13px;font-weight:600;margin-top:7px;line-height:1.3}
+.rc .h{font-size:11.5px;color:var(--dim)}
+.swipe{text-align:center;font-size:12.5px;color:var(--dim);margin-top:6px}
+
+/* steps */
+.steps{display:grid;gap:12px;margin-top:26px}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;grid-template-columns:44px 1fr;gap:12px}
+.st .n{width:44px;height:44px;border-radius:12px;background:var(--acc);display:grid;place-items:center;font-family:"Inter Tight",sans-serif;font-weight:900;font-size:20px}
+.st b{display:block;font-size:16.5px}
+.st p{color:var(--mut);font-size:14.5px}
+
+/* compare */
+.cmp{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14px}
+.cmp table{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:center}
+.cmp th{font-family:"Inter Tight",sans-serif;font-size:15px;background:#fafaf8}
+.cmp td:first-child,.cmp th:first-child{text-align:left;color:var(--mut);font-weight:500}
+.cmp tr:last-child td{border-bottom:0}
+.y{color:var(--ok);font-weight:800}
+.n{color:var(--dim)}
+
+/* reviews */
+.revs{display:grid;gap:12px;margin-top:22px}
+@media(min-width:900px){.revs{grid-template-columns:repeat(3,1fr)}}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.rv b{display:block;margin-top:6px}
+.rv p{color:var(--mut);font-size:14.5px;margin-top:4px}
+.rvsum{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-weight:700}
+.rvsum big{font-family:"Inter Tight",sans-serif;font-size:30px;font-weight:900}
+
+/* faq */
+.faq{max-width:720px;margin:24px auto 0;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:700;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:500;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);padding:0 0 16px;font-size:15px}
+
+/* final + footer */
+.final{background:var(--ink);color:#fff;text-align:center;padding:56px 0}
+.final h2{font-size:clamp(30px,8vw,52px)}
+.final h2 span{color:var(--acc)}
+.final .btn{max-width:420px;margin:24px auto 0}
+.final p{color:#b9c0c7;font-size:14px;margin-top:12px}
+footer{padding:26px 0 40px;text-align:center;color:var(--dim);font-size:13px}
+footer a{margin:0 6px}
+
+/* sticky buy bar (mobile-first) */
+.buybar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.buybar.show{transform:none}
+.buybar .bb-t{flex:1;min-width:0}
+.buybar .bb-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.buybar .bb-t span{font-size:12.5px;color:var(--mut)}
+.buybar .btn{width:auto;flex:none;padding:0 22px;height:50px}
+@media(min-width:900px){.buybar{left:auto;right:20px;bottom:20px;border-radius:16px;border:1px solid var(--line);box-shadow:0 20px 50px -20px rgba(0,0,0,.4);width:420px}}
+.demo-note{background:#fff3c4;color:#5a4300;font-size:12.5px;text-align:center;padding:6px 10px}
+/* tutorial copied from the live site (scoped to .tut) */
+.tut{--card:#ffffff;--card2:#f1f3f5;--line:#e6e8eb;--line2:#d5d9de;--tx:#0f1115;--mut:#58616c;--dim:#8a929c;--gold:#c98a00;--gold2:#a86f00;--ok:#16a34a;--mono:"JetBrains Mono",ui-monospace,monospace;color:var(--tx)}
+.tut .dk{--card:#141c22;--card2:#1a242b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--tx:#f3f4f5;--mut:#a3acb5;--dim:#6d7782;--gold:#ffc83d;--gold2:#ffd76b;--ok:#4ade80;color:var(--tx)}
+.tut .app{margin-top:26px;text-align:left}
+.tut .flow{margin-top:26px;text-align:left}
+.tut .fcol h3{font-size:19px}
+.tut .app{margin-top:10px;display:grid;grid-template-columns:230px 1fr 290px;min-height:620px;background:#1b1b1d;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(15,17,21,.55)}
+.tut .app .dot{width:10px;height:10px;border-radius:3px;background:var(--gold);display:inline-block;flex:none;transform:rotate(45deg)}
+.tut .app-side{background:#161618;border-right:1px solid var(--line);padding:22px 14px;font-size:14px}
+.tut .app-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:0 10px}
+.tut .app-new{color:var(--mut);margin:22px 0 0;padding:8px 10px}
+.tut .app-lbl{color:var(--dim);font-size:13px;margin:22px 10px 8px}
+.tut .app-item{color:var(--mut);padding:9px 10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tut .app-item.on{background:#26262a;color:var(--tx)}
+.tut .app-main{display:flex;flex-direction:column;min-width:0}
+.tut .app-head{text-align:center;padding:18px;border-bottom:1px solid var(--line);color:var(--mut);font-size:14px}
+.tut .app-chat{flex:1;padding:30px 40px;display:flex;flex-direction:column;gap:22px}
+.tut .bubble{align-self:flex-end;max-width:85%;background:#0e0e10;border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-size:15px}
+.tut .tcard{border:1px solid var(--line2);border-radius:14px;padding:16px 20px;font-size:15px;display:grid;gap:7px}
+.tut .tcard-h{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:4px}
+.tut .tcard .dot{width:7px;height:7px}
+.tut .task{display:flex;align-items:center;gap:12px;color:var(--dim);transition:color .3s}
+.tut .task .ck{width:16px;flex:none;text-align:center;font-size:13px;color:var(--line2);transition:color .3s}
+.tut .task.on{color:#d8d5ce}
+.tut .task.on .ck{color:var(--ok)}
+.tut .task.run{color:var(--gold2)}
+.tut .task.run .ck{color:var(--gold);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.tut .answer{display:flex;gap:14px;opacity:0;transform:translateY(6px);transition:all .5s}
+.tut .answer.show{opacity:1;transform:none}
+.tut .answer .dot{margin-top:9px}
+.tut .answer p{font-size:18px;line-height:1.5;color:var(--tx)}
+.tut .files{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tut .file{border:1px solid var(--line2);border-radius:10px;padding:8px 13px;font-size:13px;color:var(--tx);background:#202023}
+.tut .file i{font-style:normal;color:var(--dim);margin-left:6px}
+.tut .app-input{margin:0 40px 22px;border:1px solid var(--line2);border-radius:16px;padding:14px 16px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.tut .app-input span{width:28px;height:28px;border-radius:8px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:14px}
+.tut .app-prev{border-left:1px solid var(--line);padding:22px;background:#161618}
+.tut .prev-vid{border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#000}
+.tut .prev-vid video{width:100%;height:100%;object-fit:cover}
+.tut .specs{margin-top:16px;font-size:13px}
+.tut .specs div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.tut .specs dt{color:var(--dim)}
+.tut .specs dd{color:var(--tx)}
+@media(max-width:1060px){.tut .app{grid-template-columns:1fr 260px}.tut .app-side{display:none}}
+@media(max-width:760px){.tut .app{grid-template-columns:1fr;min-height:0}.tut .app-prev{border-left:0;border-top:1px solid var(--line)}.tut .prev-vid{max-width:240px;margin:0 auto}.tut .app-chat{padding:22px 18px}.tut .app-input{margin:0 18px 18px}.tut .answer p{font-size:16px}.tut .bubble{font-size:14px}}
+.tut .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.tut .fcol{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 24px}
+.tut .fnum{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}
+.tut .fcard{height:260px;background:var(--card2);border-radius:14px;padding:20px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.tut .fcol h3{font-size:20px;margin:20px 0 6px;letter-spacing:-.02em}
+.tut .fcol p{color:var(--mut);font-size:15px}
+.tut .flbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.tut .flbl.head{display:flex;align-items:center;gap:10px;font-family:inherit;font-size:15px;letter-spacing:-.01em;text-transform:none;color:var(--tx);font-weight:700}
+.tut .chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}
+.tut .chip{font-size:13px;color:var(--tx);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 13px;opacity:0;transform:translateY(6px);transition:all .45s}
+.tut .chip.on{opacity:1;transform:none}
+.tut .finput{margin-top:auto;border:1.5px solid var(--line2);background:#fff;border-radius:14px;padding:13px 50px 13px 15px;font-size:14px;min-height:64px;position:relative;line-height:1.45}
+.tut .finput b{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:9px;background:var(--line);color:var(--dim);display:grid;place-items:center;font-size:14px;font-weight:400;transition:all .3s}
+.tut .finput.sent b{background:var(--acc);color:var(--acc-ink)}
+.tut .caret{display:inline-block;width:2px;height:16px;background:var(--tx);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tut .live{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:pulse 1.2s infinite}
+.tut .ready{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.tut .fl{display:grid;gap:9px;margin-top:16px}
+.tut .fi{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--dim);transition:color .3s}
+.tut .fc{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:10px;color:transparent;transition:all .3s;flex:none;background:#fff}
+.tut .fi.on{color:var(--tx)}
+.tut .fi.on .fc{background:var(--ok);border-color:var(--ok);color:#fff}
+.tut .bar{margin-top:auto;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.tut .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--ok));transition:width .6s ease}
+.tut .fcard.out{flex-direction:row;gap:14px}
+.tut .mini{width:108px;flex:none;border-radius:12px;overflow:hidden;position:relative;background:#000;opacity:.35;transition:opacity .5s}
+.tut .mini img{width:100%;height:100%;object-fit:cover}
+.tut .mini span{position:absolute;left:8px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 6px}
+.tut .fcard.out.on .mini{opacity:1}
+.tut .outs{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+.tut .outs .flbl.head{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;color:var(--ok);font-weight:600;margin-bottom:4px}
+.tut .of{font-size:13px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--tx);background:#fff;display:flex;justify-content:space-between;opacity:.2;transform:translateY(4px);transition:all .45s;white-space:nowrap;overflow:hidden}
+.tut .of i{font-style:normal;color:var(--dim)}
+.tut .of.on{opacity:1;transform:none}
+@media(max-width:900px){.tut .flow{grid-template-columns:1fr}.tut .fcard{height:auto;min-height:240px}}
+/* ===== secciones de la web original (portar-secciones.py) ===== */
+.orig{
+  --bg:#f5f6f7; --bg2:#ffffff; --card:#ffffff; --card2:#f1f3f5;
+  --line:#e6e8eb; --line2:#d5d9de;
+  --tx:#0f1115; --mut:#58616c; --dim:#8a929c;
+  --gold:#c98a00; --gold2:#a86f00; --goldline:rgba(201,138,0,.35);
+  --acc:#ffc83d; --acc2:#ffb800; --acc-ink:#1a1405;
+  --navy:#111c22; --navy2:#0b1418;
+  --ok:#16a34a; --okbg:#e7f6ec; --red:#e5484d;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --r:16px;
+}.orig .dk{
+  --bg2:#0f1418; --card:#141c22; --card2:#1a242b;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --tx:#f3f4f5; --mut:#a3acb5; --dim:#6d7782;
+  --gold:#ffc83d; --gold2:#ffd76b; --goldline:rgba(255,200,61,.4); --ok:#4ade80;
+  color:var(--tx);
+}.orig *{box-sizing:border-box;margin:0;padding:0}.orig{scroll-behavior:smooth;-webkit-text-size-adjust:100%}.orig{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}.orig a{color:inherit;text-decoration:none}.orig img,.orig video{display:block;max-width:100%}.orig .wrap{max-width:1200px;margin:0 auto;padding:0 24px}@media(max-width:600px){.orig .wrap{padding:0 16px}}.orig .mono{font-family:var(--mono)}.orig h1,.orig h2,.orig h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:1.05}.orig h2{font-size:clamp(32px,4.6vw,52px);margin-top:14px}.orig em{font-style:normal;background:linear-gradient(transparent 60%,var(--acc) 60%);padding:0 .08em}.orig .dk em{background:none;color:var(--acc)}.orig .eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mut)}.orig .eyebrow b{font-family:var(--mono);font-weight:600;font-size:12px;color:var(--gold2)}.orig .kicker{font-size:14px;font-weight:600;color:var(--acc);letter-spacing:.01em}.orig .dk .eyebrow b{color:var(--acc)}.orig .lead{color:var(--mut);font-size:clamp(16px,1.5vw,18px);max-width:620px}.orig section{padding:96px 0;scroll-margin-top:70px}@media(max-width:760px){.orig section{padding:68px 0}}.orig .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 24px;border-radius:12px;font-weight:700;font-size:15px;letter-spacing:-.01em;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;border:0}.orig .btn:active{transform:scale(.98)}.orig .btn-p{background:var(--acc);color:var(--acc-ink);box-shadow:0 6px 18px -8px rgba(255,184,0,.7)}.orig .btn-p:hover{background:var(--acc2)}.orig .btn-p .ar{transition:transform .2s}.orig .btn-p:hover .ar{transform:translateX(3px)}.orig .btn-g{background:#fff;border:1.5px solid var(--tx);color:var(--tx)}.orig .btn-g:hover{background:var(--tx);color:#fff}.orig .dk .btn-g{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}.orig .dk .btn-g:hover{background:#fff;color:var(--navy)}.orig button.btn{font:inherit;font-size:15px;font-weight:700;cursor:pointer}.orig button.btn:disabled{opacity:.6;cursor:default}.orig .buy.off{pointer-events:none;opacity:.5}.orig .topbar{background:#0f1115;font-size:13px}.orig .topbar .wrap{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 28px;padding-top:8px;padding-bottom:8px;color:#d6d9dd}.orig .topbar b{color:var(--acc);font-weight:700}@media(max-width:700px){.orig .topbar .hide-m{display:none}}.orig nav{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.06)}.orig nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}.orig .logo{display:flex;align-items:center;gap:9px;font-family:"Inter Tight",Inter,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.03em;color:#fff}.orig .logo img{width:30px;height:30px;object-fit:contain}.orig .logo i{font-style:normal;color:var(--acc)}.orig .nav-l{display:flex;gap:26px;font-size:14px;font-weight:500;color:#c9d0d6}.orig .nav-l a:hover{color:#fff}.orig nav .btn{height:40px;padding:0 18px;font-size:14px;border-radius:10px}@media(max-width:900px){.orig .nav-l{display:none}}@media(max-width:600px){.orig nav .btn{padding:0 14px;white-space:nowrap}}.orig .hero{padding:22px 0 0}.orig .hero-card{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(700px 420px at 80% 40%,rgba(255,200,61,.16),transparent 70%),linear-gradient(135deg,#16242c,#0b1418 70%);display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:56px 56px 56px 60px}.orig .hero h1{font-size:clamp(40px,5.6vw,72px);margin:22px 0 20px;color:#fff;text-transform:none}.orig .hero .lead{color:#b8c1c9;margin-bottom:30px}.orig .cta-row{display:flex;flex-wrap:wrap;gap:12px}.orig .trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-size:14px;color:#b8c1c9}.orig .trust span{display:flex;align-items:center;gap:8px}.orig .trust span::before{content:"✓";color:var(--acc);font-weight:800}@media(max-width:900px){.orig .hero-card{grid-template-columns:1fr;gap:34px;padding:28px 22px 36px}.orig .hero-vid{order:-1}.orig .hero-vid .phone{width:min(260px,66vw)}.orig .hero h1{margin-top:18px}}@media(max-width:600px){.orig .hero{padding:12px 0 0}.orig .hero-card{border-radius:20px}.orig .hero-vid .tag{display:none}}.orig .hstock{grid-column:1/-1;order:-2;max-width:560px}@media(max-width:900px){.orig .hstock{max-width:none}}.orig .hstock-t{font-size:clamp(17px,1.8vw,20px);font-weight:700;color:#fff;letter-spacing:-.01em}.orig .hstock-t b{color:var(--acc)}.orig .hstock-t .aft{color:#b8c1c9;font-weight:500}.orig .hstock-b{margin-top:10px;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}.orig .hstock-b i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),#ff8a3d);border-radius:8px;transition:width .8s ease}.orig .phone{position:relative;width:min(320px,78vw);aspect-ratio:9/19.5;margin:0 auto;border-radius:46px;padding:10px;background:linear-gradient(145deg,#2c3238,#0d1013 40%,#1e2328);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 100px -30px rgba(0,0,0,.8)}.orig .phone .scr{width:100%;height:100%;border-radius:37px;overflow:hidden;background:#000;position:relative}.orig .phone video{width:100%;height:100%;object-fit:cover}.orig .phone .isl{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#000;z-index:2}.orig .snd{position:absolute;z-index:4;right:18px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,10,11,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;display:grid;place-items:center;cursor:pointer;font-size:16px}.orig .bigplay{position:absolute;inset:0;z-index:5;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.15),rgba(0,0,0,.55));color:#fff;font:700 16px/1.2 Inter,system-ui,sans-serif;transition:opacity .35s}.orig .bigplay .pb{width:84px;height:84px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:30px;padding-left:6px;box-shadow:0 0 0 0 rgba(255,200,61,.55),0 12px 40px rgba(0,0,0,.5);animation:pp 2s infinite}.orig .bigplay .pt{text-shadow:0 2px 12px rgba(0,0,0,.8)}.orig .bigplay:hover .pb{transform:scale(1.06)}.orig .bigplay.gone{opacity:0;pointer-events:none}@keyframes pp{70%{box-shadow:0 0 0 18px rgba(255,200,61,0),0 12px 40px rgba(0,0,0,.5)}100%{box-shadow:0 0 0 0 rgba(255,200,61,0),0 12px 40px rgba(0,0,0,.5)}}.orig .app{margin-top:10px;display:grid;grid-template-columns:230px 1fr 290px;min-height:620px;background:#1b1b1d;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px -40px rgba(15,17,21,.55)}.orig .app .dot{width:10px;height:10px;border-radius:3px;background:var(--gold);display:inline-block;flex:none;transform:rotate(45deg)}.orig .app-side{background:#161618;border-right:1px solid var(--line);padding:22px 14px;font-size:14px}.orig .app-brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:0 10px}.orig .app-new{color:var(--mut);margin:22px 0 0;padding:8px 10px}.orig .app-lbl{color:var(--dim);font-size:13px;margin:22px 10px 8px}.orig .app-item{color:var(--mut);padding:9px 10px;border-radius:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.orig .app-item.on{background:#26262a;color:var(--tx)}.orig .app-main{display:flex;flex-direction:column;min-width:0}.orig .app-head{text-align:center;padding:18px;border-bottom:1px solid var(--line);color:var(--mut);font-size:14px}.orig .app-chat{flex:1;padding:30px 40px;display:flex;flex-direction:column;gap:22px}.orig .bubble{align-self:flex-end;max-width:85%;background:#0e0e10;border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-size:15px}.orig .tcard{border:1px solid var(--line2);border-radius:14px;padding:16px 20px;font-size:15px;display:grid;gap:7px}.orig .tcard-h{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:4px}.orig .tcard .dot{width:7px;height:7px}.orig .task{display:flex;align-items:center;gap:12px;color:var(--dim);transition:color .3s}.orig .task .ck{width:16px;flex:none;text-align:center;font-size:13px;color:var(--line2);transition:color .3s}.orig .task.on{color:#d8d5ce}.orig .task.on .ck{color:var(--ok)}.orig .task.run{color:var(--gold2)}.orig .task.run .ck{color:var(--gold);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.3}}.orig .answer{display:flex;gap:14px;opacity:0;transform:translateY(6px);transition:all .5s}.orig .answer.show{opacity:1;transform:none}.orig .answer .dot{margin-top:9px}.orig .answer p{font-size:18px;line-height:1.5;color:var(--tx)}.orig .files{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.orig .file{border:1px solid var(--line2);border-radius:10px;padding:8px 13px;font-size:13px;color:var(--tx);background:#202023}.orig .file i{font-style:normal;color:var(--dim);margin-left:6px}.orig .app-input{margin:0 40px 22px;border:1px solid var(--line2);border-radius:16px;padding:14px 16px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;align-items:center}.orig .app-input span{width:28px;height:28px;border-radius:8px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:14px}.orig .app-prev{border-left:1px solid var(--line);padding:22px;background:#161618}.orig .prev-vid{border-radius:14px;overflow:hidden;aspect-ratio:9/16;background:#000}.orig .prev-vid video{width:100%;height:100%;object-fit:cover}.orig .specs{margin-top:16px;font-size:13px}.orig .specs div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.orig .specs dt{color:var(--dim)}.orig .specs dd{color:var(--tx)}@media(max-width:1060px){.orig .app{grid-template-columns:1fr 260px}.orig .app-side{display:none}}@media(max-width:760px){.orig .app{grid-template-columns:1fr;min-height:0}.orig .app-prev{border-left:0;border-top:1px solid var(--line)}.orig .prev-vid{max-width:240px;margin:0 auto}.orig .app-chat{padding:22px 18px}.orig .app-input{margin:0 18px 18px}.orig .answer p{font-size:16px}.orig .bubble{font-size:14px}}.orig .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}.orig .fcol{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 24px}.orig .fnum{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:12px}.orig .fcard{height:260px;background:var(--card2);border-radius:14px;padding:20px;display:flex;flex-direction:column;position:relative;overflow:hidden}.orig .fcol h3{font-size:20px;margin:20px 0 6px;letter-spacing:-.02em}.orig .fcol p{color:var(--mut);font-size:15px}.orig .flbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.orig .flbl.head{display:flex;align-items:center;gap:10px;font-family:inherit;font-size:15px;letter-spacing:-.01em;text-transform:none;color:var(--tx);font-weight:700}.orig .chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:14px}.orig .chip{font-size:13px;color:var(--tx);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:6px 13px;opacity:0;transform:translateY(6px);transition:all .45s}.orig .chip.on{opacity:1;transform:none}.orig .finput{margin-top:auto;border:1.5px solid var(--line2);background:#fff;border-radius:14px;padding:13px 50px 13px 15px;font-size:14px;min-height:64px;position:relative;line-height:1.45}.orig .finput b{position:absolute;right:12px;bottom:12px;width:30px;height:30px;border-radius:9px;background:var(--line);color:var(--dim);display:grid;place-items:center;font-size:14px;font-weight:400;transition:all .3s}.orig .finput.sent b{background:var(--acc);color:var(--acc-ink)}.orig .caret{display:inline-block;width:2px;height:16px;background:var(--tx);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}.orig .live{width:8px;height:8px;border-radius:50%;background:var(--acc2);animation:pulse 1.2s infinite}.orig .ready{width:8px;height:8px;border-radius:50%;background:var(--ok)}.orig .fl{display:grid;gap:9px;margin-top:16px}.orig .fi{display:flex;align-items:center;gap:11px;font-size:14px;color:var(--dim);transition:color .3s}.orig .fc{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:10px;color:transparent;transition:all .3s;flex:none;background:#fff}.orig .fi.on{color:var(--tx)}.orig .fi.on .fc{background:var(--ok);border-color:var(--ok);color:#fff}.orig .bar{margin-top:auto;height:5px;border-radius:5px;background:var(--line);overflow:hidden}.orig .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--ok));transition:width .6s ease}.orig .fcard.out{flex-direction:row;gap:14px}.orig .mini{width:108px;flex:none;border-radius:12px;overflow:hidden;position:relative;background:#000;opacity:.35;transition:opacity .5s}.orig .mini img{width:100%;height:100%;object-fit:cover}.orig .mini span{position:absolute;left:8px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.6);border-radius:6px;padding:2px 6px}.orig .fcard.out.on .mini{opacity:1}.orig .outs{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}.orig .outs .flbl.head{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase;color:var(--ok);font-weight:600;margin-bottom:4px}.orig .of{font-size:13px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--tx);background:#fff;display:flex;justify-content:space-between;opacity:.2;transform:translateY(4px);transition:all .45s;white-space:nowrap;overflow:hidden}.orig .of i{font-style:normal;color:var(--dim)}.orig .of.on{opacity:1;transform:none}@media(max-width:900px){.orig .flow{grid-template-columns:1fr}.orig .fcard{height:auto;min-height:240px}}.orig .reels{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}.orig .reel{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 8px 14px;transition:box-shadow .25s,transform .25s}.orig .reel:hover{box-shadow:0 18px 40px -20px rgba(15,17,21,.35);transform:translateY(-2px)}.orig .reel .im{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:9/16;background:var(--card2)}.orig .reel img{width:100%;height:100%;object-fit:cover}.orig .reel .v{position:absolute;left:0;right:0;bottom:0;font-size:13px;font-weight:700;color:#fff;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75))}.orig .reel .v::before{content:"▶ ";font-size:9px}.orig .reel .h{font-size:11px;font-weight:600;color:var(--gold2);margin:10px 4px 0;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.orig .reel .t{font-size:14px;font-weight:600;color:var(--tx);margin:3px 4px 0;line-height:1.3}@media(max-width:980px){.orig .reels{grid-template-columns:repeat(3,1fr)}}@media(max-width:560px){.orig .reels{grid-template-columns:1fr 1fr;gap:10px}}.orig .creator{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}.orig .big-stat{font-family:"Inter Tight",Inter,sans-serif;font-size:clamp(60px,8vw,104px);font-weight:900;letter-spacing:-.05em;line-height:.95;margin-top:18px}.orig .big-stat em{font-size:.42em;margin-left:10px;font-weight:800}.orig .big-stat .n{white-space:nowrap}.orig .chans{display:grid;grid-template-columns:1fr 1fr;gap:12px}.orig .chan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;transition:box-shadow .25s,border-color .25s}.orig .chan:hover{border-color:var(--tx);box-shadow:0 14px 30px -18px rgba(15,17,21,.3)}.orig .chan .at{font-size:13px;font-weight:600;color:var(--gold2)}.orig .chan .big{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:30px;font-weight:800;letter-spacing:-.04em;margin-top:8px;line-height:1}.orig .chan .sm{color:var(--mut);font-size:13px}.orig .disc{color:var(--dim);font-size:13px;margin-top:20px;max-width:760px;line-height:1.55}@media(max-width:900px){.orig .creator{grid-template-columns:1fr;gap:28px}}@media(max-width:600px){.orig .big-stat{font-size:64px}.orig .big-stat em{display:block;margin:6px 0 0;font-size:30px}}@media(max-width:440px){.orig .chans{grid-template-columns:1fr}}.orig .inside{display:grid;grid-template-columns:1fr;gap:56px;align-items:start;max-width:820px}.orig .feat{list-style:none;margin-top:32px;display:grid;gap:10px}.orig .feat li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}.orig .feat .ic{width:32px;height:32px;border-radius:9px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:800;font-size:12px}.orig .feat b{display:block;font-weight:700}.orig .feat span{color:var(--mut);font-size:14.5px}.orig .tree{position:sticky;top:96px;background:var(--navy);color:#a9b3bc;border-radius:20px;padding:26px;font-family:var(--mono);font-size:13px;line-height:2;overflow-x:auto;white-space:nowrap;box-shadow:0 30px 70px -40px rgba(15,17,21,.6)}.orig .tree b{color:#fff;font-weight:500}.orig .tree em{font-family:var(--mono);background:none;padding:0;color:#6f7b86;font-size:1em}@media(max-width:900px){.orig .inside{grid-template-columns:1fr;gap:32px}.orig .tree{position:static;font-size:12px}}.orig .price-sec{text-align:center}.orig .price-sec .eyebrow{justify-content:center}.orig .pcard{position:relative;max-width:500px;margin:44px auto 0;text-align:left;border-radius:24px;padding:34px;background:#fff;border:2px solid var(--tx);box-shadow:0 30px 80px -40px rgba(15,17,21,.45)}.orig .pcard .nm{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:15px}.orig .pcard .nm span{font-size:13px;font-weight:600;color:var(--gold2)}.orig .pcard .amt{font-family:"Inter Tight",Inter,sans-serif;font-size:88px;font-weight:900;letter-spacing:-.05em;line-height:1;margin:20px 0 6px}.orig .pcard .amt small{font-size:30px;color:var(--mut);margin-left:4px;letter-spacing:-.02em}.orig .pcard .sub{color:var(--mut);font-size:15px}.orig .pcard .sub b.after{color:var(--tx);font-weight:700}.orig .stock{margin-top:20px;background:var(--okbg);border-radius:12px;padding:12px 14px}.orig .stock-t{display:flex;justify-content:space-between;font-size:13px;color:#14532d;margin-bottom:8px;font-weight:600}.orig .stock-t b{color:#14532d}.orig .stock-b{height:7px;border-radius:7px;background:rgba(22,163,74,.18);overflow:hidden}.orig .stock-b i{display:block;height:100%;background:var(--ok);border-radius:7px;transition:width .8s ease}.orig .pcard ul{list-style:none;margin:24px 0;display:grid;gap:10px}.orig .pcard li{display:flex;gap:10px;font-size:15px}.orig .pcard li::before{content:"✓";color:#fff;background:var(--ok);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none;margin-top:2px}.orig .pcard .btn{width:100%;height:56px;font-size:16px}.orig .precios{display:grid;gap:22px;max-width:1060px;margin:44px auto 0;grid-template-columns:1fr;align-items:stretch}@media (min-width:920px){.orig .precios{grid-template-columns:1fr 1fr}}.orig .precios .pcard{margin:0;max-width:none;display:flex;flex-direction:column}.orig .precios .pcard ul{flex:1}.orig .pcard.pro{background:var(--bg2);color:var(--tx);border-color:#0f1418}.orig .pcard.pro .nm span{color:var(--acc)}.orig .pcard.pro .sub b{color:var(--tx)}.orig .pcard.pro .amt small{color:var(--mut)}.orig .pcard .tag{position:absolute;top:-14px;left:28px;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:8px}.orig .pcard.pro .req{margin-top:14px;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mut);line-height:1.5}.orig .pcard.pro .req b{color:var(--tx)}.orig .mailnote{margin-top:14px;background:#fff8e1;border:1px solid #ffe08a;border-radius:12px;padding:12px 14px;font-size:14px;color:#5a4300;line-height:1.5}.orig .mailnote b{color:#3d2e00}.orig .pcard .safe{text-align:center;color:var(--dim);font-size:13px;margin-top:14px;line-height:1.6}@media(max-width:520px){.orig .pcard{padding:26px 20px}.orig .pcard .amt{font-size:72px}}.orig .rv-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}.orig .rv-sum{position:sticky;top:96px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}.orig .rv-avg{display:flex;align-items:center;gap:14px;margin-top:22px}.orig .rv-avg b{font-family:"Inter Tight",Inter,sans-serif;font-size:64px;font-weight:900;letter-spacing:-.05em;line-height:1}.orig .stars{color:var(--acc2);letter-spacing:2px;font-size:18px}.orig .stars .e{color:#d5d9de}.orig .rv-count{color:var(--mut);font-size:14px;margin-top:4px}.orig .rv-bars{margin-top:20px;display:grid;gap:8px}.orig .rv-bar{display:grid;grid-template-columns:24px 1fr 24px;gap:10px;align-items:center;font-size:13px;color:var(--mut)}.orig .rv-bar div{height:7px;border-radius:7px;background:var(--line);overflow:hidden}.orig .rv-bar i{display:block;height:100%;background:var(--acc2)}.orig .rv-list{display:grid;gap:12px}.orig .rv{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:var(--card)}.orig .rv-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}.orig .rv-n{font-weight:700}.orig .rv-n span{color:var(--dim);font-weight:400;font-size:14px}.orig .rv-d{color:var(--dim);font-size:13px}.orig .rv-t{font-weight:700;margin-top:10px}.orig .rv-b{color:var(--mut);margin-top:6px;white-space:pre-line}.orig .rv-ph{display:flex;gap:8px;margin-top:12px}.orig .rv-ph img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.orig .rv-empty{border:1.5px dashed var(--line2);border-radius:16px;padding:34px;text-align:center;color:var(--mut);background:var(--card)}.orig .rv-form{border:2px solid var(--tx);border-radius:20px;padding:26px;background:#fff;display:none;margin-bottom:14px}.orig .rv-form.open{display:block}.orig .rv-form h3{font-size:22px;margin-bottom:14px}.orig .rv-form label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:14px 0 6px}.orig .rv-form input[type=text],.orig .rv-form textarea{width:100%;background:#fff;border:1.5px solid var(--line2);border-radius:12px;color:var(--tx);font:inherit;font-size:15px;padding:12px 14px;outline:none}.orig .rv-form input[type=text]:focus,.orig .rv-form textarea:focus{border-color:var(--tx)}.orig .rv-form textarea{min-height:120px;resize:vertical}.orig .rv-form input[type=file]{font-size:13px;color:var(--mut)}.orig .rv-form input[type=file]::file-selector-button{font:inherit;font-size:13px;font-weight:600;color:var(--tx);background:var(--card2);border:1px solid var(--line2);border-radius:8px;padding:8px 14px;margin-right:12px;cursor:pointer}.orig .rv-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.orig .rate{display:flex;gap:4px;font-size:30px;line-height:1}.orig .rate button{background:none;border:0;color:#d5d9de;cursor:pointer;padding:0 2px;font-size:inherit;transition:color .15s,transform .15s}.orig .rate button.on{color:var(--acc2)}.orig .rate button:hover{transform:scale(1.12)}.orig .rv-files{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.orig .rv-files img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.orig .rv-consent{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;line-height:1.5}.orig .rv-consent input{margin-top:3px;accent-color:var(--tx)}.orig .rv-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}.orig .rv-msg{margin-top:14px;font-size:14px;font-weight:600}.orig .rv-msg.err{color:var(--red)}.orig .rv-msg.ok{color:var(--ok)}.orig .rv-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}@media(max-width:900px){.orig .rv-grid{grid-template-columns:1fr;gap:28px}.orig .rv-sum{position:static}}@media(max-width:520px){.orig .rv-row{grid-template-columns:1fr}.orig .rv-form{padding:20px 16px}}.orig .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}.orig .faq{display:grid;gap:10px}.orig details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}.orig details[open]{border-color:var(--tx)}.orig summary{list-style:none;cursor:pointer;padding:18px 0;font-size:16.5px;font-weight:700;display:flex;justify-content:space-between;gap:20px}.orig summary::-webkit-details-marker{display:none}.orig summary::after{content:"+";font-weight:500;font-size:22px;line-height:1;transition:transform .25s}.orig details[open] summary::after{transform:rotate(45deg)}.orig details p{color:var(--mut);padding:0 0 18px}@media(max-width:900px){.orig .faq-grid{grid-template-columns:1fr;gap:28px}}.orig .final{padding:24px 0 96px}.orig .final-card{border-radius:24px;background:radial-gradient(600px 300px at 50% 0%,rgba(255,200,61,.18),transparent 70%),linear-gradient(135deg,#16242c,#0b1418 70%);text-align:center;padding:84px 24px}.orig .final h2{font-size:clamp(36px,6vw,72px);margin:0 0 32px;color:#fff}.orig footer{background:var(--navy);padding:34px 0;color:#8f9aa4;font-size:14px}.orig footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}.orig footer .h{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;font-weight:500}.orig footer .h a:hover{color:var(--acc)}.orig .mbuy{display:none}@media(max-width:700px){.orig .mbuy{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;box-shadow:0 12px 40px rgba(0,0,0,.35);transform:translateY(130%);transition:transform .35s}.orig .mbuy.show{transform:none}}.orig .reveal{opacity:0;transform:translateY(16px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.orig .reveal.in{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){.orig .reveal{opacity:1;transform:none}.orig *{transition:none!important;animation:none!important}}.orig .reveal{opacity:1;transform:none}.orig{background:transparent}.orig .n{color:inherit}.orig .btn{width:auto}.orig .pcard .btn{width:100%}
+/* ===== fin secciones originales ===== */
+</style>
+<script>
+// Opiniones: primero la API (Cloudflare); si no responde con datos, la copia fija /resenas.json (hacer-resenas.py).
+window.__rv=function(){return window.__rvp||(window.__rvp=fetch('/api/reviews').then(function(r){
+  if(!r.ok||(r.headers.get('content-type')||'').indexOf('json')<0)throw 0;return r.json()}).then(function(d){
+  if(!d||!d.reviews||!d.reviews.length)throw 0;return d}).catch(function(){return fetch('/resenas.json').then(function(r){return r.json()})}))};
+</script>
+</head>
+<body>
+
+
+<!-- principio-original -->
+<div class="orig" style="display:contents">
+<div class="topbar"><div class="wrap"><span>🔥 <b>29 €</b> antes de que suba a 89 €</span><span class="hide-m">⚡ Descarga inmediata</span><span class="hide-m">🔒 Pago seguro con Shopify</span></div></div>
+
+<nav class="dk">
+  <div class="wrap">
+    <a href="#" class="logo"><img src="img/logo.png" alt=""><span>Crear<i>videoviral</i></span></a>
+    <div class="nav-l">
+      <a href="#como">Cómo funciona</a>
+      <a href="#pasos">Paso a paso</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#packs">Precio</a>
+      <a href="#opiniones">Opiniones</a>
+      <a href="#preguntas">Preguntas</a>
+    </div>
+    <a class="btn btn-p buy" href="https://checkout.pullsecreto.com/cart/54036845396234:1" rel="nofollow">Comprar · 29 €</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+   <div class="hero-card dk">
+    <div class="hstock" id="hstock"><div class="hstock-t">⚡ Un solo pago de <b>29 €</b> <span class="aft">· y es tuya</span></div></div>
+    <div>
+      <p class="kicker" style="margin-top:22px">Crearvideoviral · Carpeta .claude</p>
+      <h1>Tu IA hace los reels.<br><em>Tú solo los subes.</em></h1>
+      <p class="lead">Guías, herramientas y una skill que convierten tu Claude en un editor de reels explicativos en 3D. Le das una idea y te devuelve el vídeo terminado: guion, voz, animación, subtítulos y efectos de sonido.</p>
+      <div class="cta-row">
+        <a class="btn btn-p buy" href="https://checkout.pullsecreto.com/cart/54036845396234:1" rel="nofollow">Conseguirla por 29 € <span class="ar">→</span></a>
+        <a class="btn btn-g" href="#como">Ver cómo funciona</a>
+      </div>
+      <div class="trust">
+        <span>29 € antes de que suba a 89 €</span>
+        <span>Descarga inmediata en tu email</span>
+        <span>Vídeos ilimitados</span>
+      </div>
+    </div>
+    <div class="hero-vid" style="position:relative">
+      <div class="phone">
+        <div class="scr">
+          <div class="isl"></div>
+          <video id="promo" src="img/promo.mp4?v=7" poster="img/promo-poster.jpg?v=6" loop playsinline preload="none" aria-label="Vídeo: así se hizo mi reel de 12,6 millones"></video>
+          <button class="snd" id="snd" aria-label="Activar sonido">🔇</button>
+          <button class="bigplay" id="bigplay" aria-label="Ver el vídeo con sonido"><span class="pb">▶</span><span class="pt">Ver vídeo con sonido</span></button>
+        </div>
+      </div>
+    </div>
+   </div>
+  </div>
+</header>
+</div>
+<!-- /principio-original -->
+
+<section class="sec" id="packs">
+  <div class="wrap">
+    <h2>Elige tu versión</h2>
+    <p class="sub">Funciona con Claude Code y con Codex. Pago único: pagas una vez y es tuya.</p>
+    <div class="packs">
+      <div class="pack sel" data-pack="carpeta" data-name="Carpeta reels explicativos" data-price="29 €" data-url="https://checkout.pullsecreto.com/cart/54036845396234:1">
+        <span class="radio"></span>
+        <div class="pk-top">
+          <div class="pk-img sw"><div class="sw-t"><button type="button" class="sw-s" data-full="img/r/DfSAR5vAy91.mp4" aria-label="Ver reel de 18,8 M visualizaciones con sonido"><video data-src="img/r/DfSAR5vAy91-p.mp4" poster="img/r/DfSAR5vAy91.jpg" muted playsinline preload="none"></video><span class="vw">▶ 18,8 M</span></button><button type="button" class="sw-s" data-full="img/r/DfVcnUFOGVH.mp4" aria-label="Ver reel de 8 M visualizaciones con sonido"><video data-src="img/r/DfVcnUFOGVH-p.mp4" poster="img/r/DfVcnUFOGVH.jpg" muted playsinline preload="none"></video><span class="vw">▶ 8 M</span></button><button type="button" class="sw-s" data-full="img/r/DffCPtUA8Xb.mp4" aria-label="Ver reel de 4,6 M visualizaciones con sonido"><video data-src="img/r/DffCPtUA8Xb-p.mp4" poster="img/r/DffCPtUA8Xb.jpg" muted playsinline preload="none"></video><span class="vw">▶ 4,6 M</span></button><button type="button" class="sw-s" data-full="img/r/DfLOEEduzfP.mp4" aria-label="Ver reel de 5,1 M visualizaciones con sonido"><video data-src="img/r/DfLOEEduzfP-p.mp4" poster="img/r/DfLOEEduzfP.jpg" muted playsinline preload="none"></video><span class="vw">▶ 5,1 M</span></button><button type="button" class="sw-s" data-full="img/r/DfJu2fYgGX0.mp4" aria-label="Ver reel de 4,9 M visualizaciones con sonido"><video data-src="img/r/DfJu2fYgGX0-p.mp4" poster="img/r/DfJu2fYgGX0.jpg" muted playsinline preload="none"></video><span class="vw">▶ 4,9 M</span></button><button type="button" class="sw-s" data-full="img/r/DfR-VHbNsdw.mp4" aria-label="Ver reel de 4,6 M visualizaciones con sonido"><video data-src="img/r/DfR-VHbNsdw-p.mp4" poster="img/r/DfR-VHbNsdw.jpg" muted playsinline preload="none"></video><span class="vw">▶ 4,6 M</span></button></div><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div>
+            <div class="pk-name">Carpeta reels explicativos</div>
+            <div class="pk-desc">Reels de 30–60 s tipo «¿por qué pasa esto?» con objetos 3D realistas.</div>
+            <div class="pk-price"><b>29 €</b><span>después 89 €</span></div>
+          </div>
+        </div>
+        <ul class="pk-list">
+          <li>Vídeos con potencial viral, probados en mis cuentas</li>
+          <li>Funciona con Claude Code y con Codex</li>
+          <li>Guion con gancho, voz, animación y subtítulos</li>
+          <li>2 reels de ejemplo con su guion</li>
+          <li>Guía de instalación paso a paso</li>
+        </ul>
+        <div class="stock">29 € una sola vez · luego subirá a 89 €</div>
+        <a class="btn btn-p buy" href="https://checkout.pullsecreto.com/cart/54036845396234:1" rel="nofollow">Comprar carpeta · 29 €</a>
+        <a class="pk-more" href="#como">Ver cómo funciona →</a>
+        <div class="req">Necesitas Claude Code o Codex (plan de pago) y ElevenLabs para la voz.</div>
+      </div>
+      <div class="pack piloto" id="piloto" data-pack="piloto" data-name="Piloto Automático" data-price="69 €" data-url="https://checkout.pullsecreto.com/cart/54148074176778:1">
+        <span class="flag bf">BLACK FRIDAY · 69 €</span>
+        <span class="radio"></span>
+        <div class="pk-top">
+          <div class="pk-img sw"><div class="sw-t"><button type="button" class="sw-s" data-full="img/piloto/anuncio.mp4" aria-label="Ver el anuncio del Piloto Automático con sonido"><video data-src="img/piloto/anuncio-p.mp4" poster="img/piloto/anuncio-poster.jpg" muted loop playsinline preload="none"></video><span class="vw">▶ Ver</span></button></div></div>
+          <div>
+            <div class="pk-name">Piloto Automático</div>
+            <div class="pk-desc">Detector de vídeos virales + la app que hace tus vídeos y los publica sola mientras duermes.</div>
+            <div class="pk-price"><b>69 €</b><span><s>79 €</s> · Black Friday ampliado hasta el viernes 4 de diciembre · después 169 €</span></div>
+          </div>
+        </div>
+        <ul class="pk-list">
+          <li>Todo lo de la carpeta: vídeos ilimitados con tu IA</li>
+          <li><span><b>Detector de vídeos virales:</b> cada madrugada encuentra los que revientan en tu nicho</span></li>
+          <li>Los estudia y hace vídeos nuevos con tu voz</li>
+          <li>Por la mañana pulsas «Aprobar» y se publican solos a su hora</li>
+          <li>Instagram y Facebook, sin claves ni apps de Meta</li>
+          <li>Asistente con botones: listo en 5 minutos</li>
+        </ul>
+        <a class="btn btn-p buy-piloto" href="https://checkout.pullsecreto.com/cart/54148074176778:1" rel="nofollow">Comprar Piloto Automático · 69 €</a>
+        <a class="pk-more" href="/piloto/">Ver cómo trabaja de madrugada →</a>
+        <div class="req">Necesitas Claude Code o Codex (plan de pago), ElevenLabs, un Instagram profesional (gratis) y el ordenador encendido de noche.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="orig">
+<section id="como">
+  <div class="wrap">
+    <p class="eyebrow"><b>01</b> Cómo funciona</p>
+    <h2 class="reveal">Una frase. <em>Un reel.</em></h2>
+    <p class="lead" style="margin:22px 0 48px">Así se ve dentro de Claude: le pides el reel, va marcando cada tarea y te lo entrega terminado.</p>
+    <div class="app dk reveal" id="demo">
+      <aside class="app-side">
+        <div class="app-brand"><span class="dot"></span>Claude Code</div>
+        <div class="app-new">✎&nbsp; Nuevo chat</div>
+        <div class="app-lbl">Recientes</div>
+        <div class="app-item on">Reel: auriculares con cancelación</div>
+        <div class="app-item">Reel: la luz roja del ratón</div>
+        <div class="app-item">Reel: el bulto del cargador</div>
+        <div class="app-item">Ideas para esta semana</div>
+      </aside>
+      <div class="app-main">
+        <div class="app-head">Reel: auriculares con cancelación de ruido</div>
+        <div class="app-chat">
+          <div class="bubble">Hazme un reel: ¿cómo te dan silencio los auriculares con cancelación de ruido?</div>
+          <div class="tcard">
+            <div class="tcard-h"><span class="dot"></span>Tareas</div>
+            <div class="task"><span class="ck">✓</span>Comprobar el dato y sus fuentes</div>
+            <div class="task"><span class="ck">✓</span>Escribir el guion con gancho</div>
+            <div class="task"><span class="ck">✓</span>Grabar la voz con emoción</div>
+            <div class="task"><span class="ck">✓</span>Animar cada plano en 3D</div>
+            <div class="task"><span class="ck">✓</span>Subtítulos y efectos de sonido</div>
+            <div class="task"><span class="ck">✓</span>Revisar fotograma a fotograma</div>
+          </div>
+          <div class="answer" id="done">
+            <span class="dot"></span>
+            <div>
+              <p>Listo. He comprobado las fuentes, escrito el guion, grabado la voz y animado cada plano. Aquí tienes tu reel, preparado para publicar.</p>
+              <div class="files">
+                <span class="file">▶&nbsp; cancelacion-ruido.mp4 <i>33 s</i></span>
+                <span class="file">▣&nbsp; portada.jpg</span>
+                <span class="file">≡&nbsp; texto-del-post.txt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-input">Escribe a Claude…<span>↑</span></div>
+      </div>
+      <aside class="app-prev">
+        <div class="app-lbl" style="margin:0 0 14px">Vista previa</div>
+        <div class="prev-vid"><video class="autoplay" src="img/demo-cancelacion.mp4" poster="img/kit-cancelacion.jpg" muted loop playsinline preload="metadata" aria-label="Reel de ejemplo hecho con el kit"></video></div>
+        <dl class="specs">
+          <div><dt>Duración</dt><dd>33 s</dd></div>
+          <div><dt>Formato</dt><dd>1080 × 1920</dd></div>
+          <div><dt>Fotogramas</dt><dd>60 fps</dd></div>
+          <div><dt>Subtítulos</dt><dd>Palabra a palabra</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="pasos">
+  <div class="wrap">
+    <p class="eyebrow"><b>02</b> Paso a paso</p>
+    <h2 class="reveal">De la idea al vídeo, <em>en tres pasos.</em></h2>
+    <div class="flow" id="flow">
+      <div class="fcol">
+        <div class="fnum">Paso 1</div>
+        <div class="fcard">
+          <div class="flbl">Ideas que funcionan</div>
+          <div class="chips">
+            <span class="chip">El bulto del cable del cargador</span>
+            <span class="chip">Por qué el USB nunca entra a la primera</span>
+          </div>
+          <div class="finput"><span id="ftype"></span><i class="caret"></i><b>↑</b></div>
+        </div>
+        <h3>Pídelo con una frase</h3>
+        <p>Escribe el tema y listo. Si no tienes ninguno, Claude te propone ideas que cumplen el patrón viral.</p>
+      </div>
+      <div class="fcol">
+        <div class="fnum">Paso 2</div>
+        <div class="fcard">
+          <div class="flbl head"><span class="live"></span>Creando tu reel</div>
+          <div class="fl">
+            <div class="fi"><span class="fc">✓</span>Comprueba el dato</div>
+            <div class="fi"><span class="fc">✓</span>Escribe el guion</div>
+            <div class="fi"><span class="fc">✓</span>Pone la voz</div>
+            <div class="fi"><span class="fc">✓</span>Anima cada plano en 3D</div>
+            <div class="fi"><span class="fc">✓</span>Revisa el vídeo</div>
+          </div>
+          <div class="bar"><i id="fbar"></i></div>
+        </div>
+        <h3>Claude hace el reel</h3>
+        <p>Guion, voz, animación, subtítulos y efectos. Tú solo das el visto bueno.</p>
+      </div>
+      <div class="fcol">
+        <div class="fnum">Paso 3</div>
+        <div class="fcard out">
+          <div class="mini"><img src="img/kit-raton.jpg" alt="" loading="lazy"><span>▶</span></div>
+          <div class="outs">
+            <div class="flbl head"><span class="ready"></span>Listo para publicar</div>
+            <div class="of">▶&nbsp; luz-raton.mp4<i>33 s</i></div>
+            <div class="of">▣&nbsp; portada.jpg</div>
+            <div class="of">≡&nbsp; texto-del-post.txt</div>
+          </div>
+        </div>
+        <h3>Publícalo</h3>
+        <p>Te entrega el vídeo en 9:16, la portada y el texto del post, listos para subir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resultados">
+  <div class="wrap">
+    <div class="creator">
+      <div>
+        <p class="eyebrow"><b>03</b> Quién está detrás</p>
+        <div class="big-stat reveal"><span class="n">+410 M</span><em>visualizaciones</em></div>
+        <p class="lead" style="margin-top:22px">Llevo cuatro cuentas de Instagram en las que todos los vídeos están hechos con IA: ni grabo ni edito a mano. Mi reel más visto ya llega a los 19 millones.</p>
+      </div>
+      <div>
+        <div class="chans">
+          <a class="chan" href="https://www.instagram.com/curiosfer/" target="_blank" rel="noopener"><span class="at">@curiosfer</span><span class="big">81,5 M</span><span class="sm">Curiosidades · 132.769 seguidores · 78 reels</span></a>
+          <a class="chan" href="https://www.instagram.com/tecnologiadescubierta/" target="_blank" rel="noopener"><span class="at">@tecnologiadescubierta</span><span class="big">64,6 M</span><span class="sm">Curiosidades y noticias · 113.298 seguidores · 77 reels</span></a>
+          <a class="chan" href="https://www.instagram.com/mascotaincognita/" target="_blank" rel="noopener"><span class="at">@mascotaincognita</span><span class="big">59,6 M</span><span class="sm">Mascotas · 83.543 seguidores · 72 reels</span></a>
+          <a class="chan" href="https://www.instagram.com/paralisisaldormir/" target="_blank" rel="noopener"><span class="at">@paralisisaldormir</span><span class="big">206,1 M</span><span class="sm">Historias de miedo · 538.375 seguidores · 99 reels</span></a>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:26px;margin-top:96px" class="reveal">Los reels con más visualizaciones</h3>
+    <div class="reels" style="margin-top:28px">
+      <a class="reel reveal" href="https://www.instagram.com/reel/DgN6szkzX-m/" target="_blank" rel="noopener"><div class="im"><img src="img/DgN6szkzX-m.jpg" alt="" loading="lazy"><span class="v">19 M</span></div><div class="h">@PARALISISALDORMIR</div><div class="t">El taxímetro no marca euros: es una cuenta atrás</div></a>
+      <a class="reel reveal" href="https://www.instagram.com/reel/DfSAR5vAy91/" target="_blank" rel="noopener"><div class="im"><img src="img/DfSAR5vAy91.jpg" alt="" loading="lazy"><span class="v">18,8 M</span></div><div class="h">@CURIOSFER</div><div class="t">Pruébalo con el pie y dime si te pasa</div></a>
+      <a class="reel reveal" href="https://www.instagram.com/reel/Df0NmVSTEXa/" target="_blank" rel="noopener"><div class="im"><img src="img/Df0NmVSTEXa.jpg" alt="" loading="lazy"><span class="v">12,4 M</span></div><div class="h">@PARALISISALDORMIR</div><div class="t">Te encierra en un búnker: «fuera no queda nadie»</div></a>
+      <a class="reel reveal" href="https://www.instagram.com/reel/Df7KcLcNZdk/" target="_blank" rel="noopener"><div class="im"><img src="img/Df7KcLcNZdk.jpg" alt="" loading="lazy"><span class="v">10,1 M</span></div><div class="h">@MASCOTAINCOGNITA</div><div class="t">Dónde duerme tu gato dice cuánto confía en ti</div></a>
+      <a class="reel reveal" href="https://www.instagram.com/reel/Dfcuww4N5MG/" target="_blank" rel="noopener"><div class="im"><img src="img/Dfcuww4N5MG.jpg" alt="" loading="lazy"><span class="v">9,6 M</span></div><div class="h">@PARALISISALDORMIR</div><div class="t">Eres el único pasajero del último búho</div></a>
+      <a class="reel reveal" href="https://www.instagram.com/reel/Df1xH22xR6b/" target="_blank" rel="noopener"><div class="im"><img src="img/Df1xH22xR6b.jpg" alt="" loading="lazy"><span class="v">9,5 M</span></div><div class="h">@MASCOTAINCOGNITA</div><div class="t">Tu gato no se pierde: se va de ronda</div></a>
+    </div>
+    <p class="disc">Datos de Instagram a 1 de diciembre de 2026. Cada cuenta es de un nicho distinto y todas usan vídeos hechos con IA. Los resultados de cada cuenta dependen del tema, la constancia y el algoritmo.</p>
+  </div>
+</section>
+
+</div>
+
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <h2>Así de fácil</h2>
+    <div class="steps">
+      <div class="st"><div class="n">1</div><div><b>Compra y descarga</b><p>Te llega al momento al email y en la página de confirmación.</p></div></div>
+      <div class="st"><div class="n">2</div><div><b>Instálalo una vez</b><p>Sigue la guía paso a paso. Solo copiar y pegar.</p></div></div>
+      <div class="st"><div class="n">3</div><div><b>Pide tu reel</b><p>«Hazme un reel sobre…» y la IA te devuelve el vídeo listo.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="orig">
+<section id="opiniones">
+  <div class="wrap rv-grid">
+    <div class="rv-sum">
+      <p class="eyebrow"><b>04</b> Opiniones</p>
+      <h2 class="reveal">Lo que dicen <em>quienes la usan.</em></h2>
+      <div class="rv-avg"><b id="rvAvg">–</b><div><div class="stars" id="rvStars"></div><div class="rv-count" id="rvCount">Cargando opiniones…</div></div></div>
+      <div class="rv-bars" id="rvBars"></div>
+      <div class="rv-actions"><button class="btn btn-g" id="rvOpen" type="button">Escribir una opinión</button></div>
+    </div>
+    <div>
+      <form class="rv-form" id="rvForm" novalidate>
+        <h3>Tu opinión</h3>
+        <label>Valoración</label>
+        <div class="rate" id="rvRate" role="radiogroup" aria-label="Valoración">
+          <button type="button" data-v="1" aria-label="1 estrella">★</button><button type="button" data-v="2" aria-label="2 estrellas">★</button><button type="button" data-v="3" aria-label="3 estrellas">★</button><button type="button" data-v="4" aria-label="4 estrellas">★</button><button type="button" data-v="5" aria-label="5 estrellas">★</button>
+        </div>
+        <div class="rv-row">
+          <div><label for="rvName">Nombre</label><input type="text" id="rvName" name="name" maxlength="40" required></div>
+          <div><label for="rvCity">Ciudad (opcional)</label><input type="text" id="rvCity" name="city" maxlength="40"></div>
+        </div>
+        <label for="rvTitle">Título (opcional)</label><input type="text" id="rvTitle" name="title" maxlength="80">
+        <label for="rvBody">Tu opinión</label><textarea id="rvBody" name="body" maxlength="1500" required placeholder="¿Qué tal te ha ido con la carpeta? ¿Qué reels has hecho?"></textarea>
+        <label for="rvPhotos">Fotos o capturas (hasta 3, opcional)</label><input type="file" id="rvPhotos" accept="image/*" multiple>
+        <div class="rv-files" id="rvFiles"></div>
+        <div class="rv-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="rv-consent"><input type="checkbox" name="consent" required> <span>Acepto que mi opinión, mi nombre y mis fotos se publiquen en esta web.</span></label>
+        <div class="rv-actions"><button class="btn btn-p" type="submit" id="rvSend">Enviar opinión</button><button class="btn btn-g" type="button" id="rvCancel">Cancelar</button></div>
+        <p class="rv-msg" id="rvMsg" role="status"></p>
+      </form>
+      <div class="rv-list" id="rvList"></div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="eyebrow"><b>05</b> Preguntas</p>
+      <h2 class="reveal">Lo que <em>me preguntáis.</em></h2>
+    </div>
+    <div class="faq">
+      <details><summary>¿Qué recibo exactamente?</summary><p>Un zip con la carpeta para Claude Code y Codex: las instrucciones para tu IA, 6 guías (temas y ganchos, estructura, ritmo, cámara, color, dirección de cada plano), el estilo y los subtítulos, 13 efectos de sonido, las herramientas de voz, montaje y exportación, 2 reels de ejemplo con su guion y una guía de instalación. Te llega el enlace de descarga al momento de pagar.</p></details>
+      <details><summary>¿Qué necesito para usarla?</summary><p>Un ordenador (Mac, o Windows con WSL) con Claude Code (suscripción de pago a Claude) o Codex (plan de ChatGPT), Node.js, ffmpeg y Python (gratis), y una cuenta de ElevenLabs para la voz. El motor de vídeo, HyperFrames, es gratis y de código abierto. La guía te explica cómo dejarlo todo listo.</p></details>
+      <details><summary>¿Tengo que saber programar?</summary><p>No. Pegas unos comandos de instalación una vez, abres Claude Code o Codex en la carpeta y escribes «hazme un reel sobre…». Él se encarga del resto.</p></details>
+      <details><summary>¿Cuánto tarda un vídeo?</summary><p>Tú inviertes un par de minutos en pedirlo y revisarlo. Claude tarda un rato más en investigar, animar y renderizar mientras tú haces otra cosa.</p></details>
+      <details><summary>¿Tiene límite de vídeos?</summary><p>No. La carpeta no tiene créditos ni cuotas. El único límite es el de tu plan de Claude y tus créditos de ElevenLabs.</p></details>
+      <details><summary>¿Tengo que salir en cámara?</summary><p>No. Los reels son animados en 3D, sin cara y sin grabar nada.</p></details>
+      <details><summary>¿Sirve para mi nicho?</summary><p>Sí, vale para cualquier nicho: tecnología, ciencia, curiosidades, mascotas, salud, deporte, cocina, negocios, historias… Tú le das el tema y la IA busca el dato, escribe el guion, pone la voz y anima el vídeo para ese tema. Mis 4 cuentas son de nichos distintos y todas pasan del millón de visitas.</p></details>
+      <details><summary>¿Lo publica por mí?</summary><p>La carpeta no: te deja el vídeo y el texto listos y publicar es cosa tuya. El Piloto Automático sí: por la mañana pulsas «Aprobar» y se publica solo a su hora en Instagram y en tu página de Facebook.</p></details>
+      <details><summary>¿Qué diferencia hay entre la carpeta y el Piloto Automático?</summary><p>Con la carpeta (29 €) le pides cada vídeo a tu IA y lo subes tú. El Piloto Automático (69 € por Black Friday, ampliado hasta el viernes 4 de diciembre; después, 169 €) incluye todo lo de la carpeta y además un detector de vídeos virales: cada madrugada mira los reels de tu nicho, encuentra los que han reventado, hace vídeos nuevos con tu voz y los publica solos cuando los apruebas. Necesita un Instagram profesional y el ordenador encendido de noche.</p></details>
+      <details><summary>¿Puedo devolverla?</summary><p>No. Es un producto digital que recibes al momento de pagar, así que al comprarlo aceptas que la entrega empiece ya y renuncias al derecho de desistimiento. No hay devoluciones ni reembolsos.</p></details>
+      <details><summary>¿Puedo usar los vídeos para clientes?</summary><p>Sí. Los vídeos que hagas son tuyos y puedes usarlos donde quieras. Lo que no puedes es revender o compartir la carpeta.</p></details>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Tu próximo reel viral<br><span>lo hace tu IA.</span></h2>
+    <a href="https://checkout.pullsecreto.com/cart/54036845396234:1" class="btn btn-p buy" rel="nofollow">Comprar la carpeta · 29 €</a>
+    <p>Un solo pago, antes de que suba a 89 € · Descarga inmediata · Pago seguro</p>
+  </div>
+</section>
+
+<footer>
+  © 2026 Crearvideoviral ·
+  <a href="https://www.instagram.com/curiosfer/" target="_blank" rel="noopener">@curiosfer</a>
+  <a href="https://www.instagram.com/tecnologiadescubierta/" target="_blank" rel="noopener">@tecnologiadescubierta</a>
+</footer>
+
+<div class="buybar" id="buybar">
+  <div class="bb-t"><b id="bbname">Carpeta reels explicativos</b><span id="bbsub">29 € antes de subir a 89 €</span></div>
+  <a class="btn btn-p" id="bbbtn" href="https://checkout.pullsecreto.com/cart/54036845396234:1" rel="nofollow">Comprar</a>
+</div>
+
+<script>
+// Pack selection drives the sticky buy bar
+(function(){
+  const packs=[...document.querySelectorAll('.pack')], name=document.getElementById('bbname'), sub=document.getElementById('bbsub'), btn=document.getElementById('bbbtn');
+  function pick(p){
+    packs.forEach(x=>x.classList.toggle('sel',x===p));
+    name.textContent=p.dataset.name;
+    sub.innerHTML=p.dataset.pack==='carpeta'?p.dataset.price+' antes de subir a 89 €':p.dataset.price+' · Black Friday hasta el viernes 4';
+    btn.href=p.dataset.url; btn.textContent='Comprar'; btn.style.opacity='';
+  }
+  window.__pick=pick;
+  packs.forEach(p=>p.addEventListener('click',e=>{ if(!e.target.closest('a,.sw-s')) pick(p); }));
+  if(location.hash==='#piloto'){ const pp=document.getElementById('piloto'); if(pp) pick(pp); }
+  document.querySelectorAll('a[href="#piloto"]').forEach(a=>a.addEventListener('click',()=>pick(document.getElementById('piloto'))));
+  const vb=document.createElement('div'); vb.className='vbox'; vb.innerHTML='<button class="x" aria-label="Cerrar">✕</button><video controls playsinline preload="none"></video>'; document.body.appendChild(vb);
+  const vv=vb.querySelector('video'), shut=()=>{vv.pause();vb.classList.remove('on')};
+  vb.addEventListener('click',e=>{ if(e.target!==vv) shut(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') shut(); });
+  document.querySelectorAll('.pk-img.sw').forEach(box=>{
+    const tr=box.querySelector('.sw-t'), ss=[...tr.children], ds=[...box.querySelectorAll('.dots i')]; let cur=-1, touched=false;
+    const show=k=>{ if(k===cur) return; cur=k; ds.forEach((d,j)=>d.classList.toggle('on',j===k));
+      ss.forEach((s,j)=>{ const v=s.querySelector('video'); if(j===k){ if(!v.src) v.src=v.dataset.src; v.currentTime=0; v.play().catch(()=>{}); } else v.pause(); }); };
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&e.intersectionRatio>.6) show(ss.indexOf(e.target)); }),{root:tr,threshold:[.6]});
+    ss.forEach(s=>io.observe(s));
+    ['touchstart','pointerdown','wheel'].forEach(ev=>tr.addEventListener(ev,()=>{touched=true},{passive:true}));
+    ss.forEach((s,j)=>{ s.querySelector('video').addEventListener('ended',()=>{ if(j!==cur) return; const n=(j+1)%ss.length; if(touched){ s.querySelector('video').currentTime=0; s.querySelector('video').play().catch(()=>{}); } else tr.scrollTo({left:n*tr.clientWidth,behavior:'smooth'}); });
+      s.addEventListener('click',()=>{ vv.src=s.dataset.full; vb.classList.add('on'); vv.muted=false; vv.play().catch(()=>{}); }); });
+    show(0);
+  });
+  // show the bar once the hero CTA is out of view
+  const bar=document.getElementById('buybar'), hero=document.querySelector('.hero');
+  new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting),{threshold:0}).observe(hero);
+})();
+// Piloto Automático: 169 € desde el 1-12-2026 (solo marca «Agotado» si Shopify no lo vende)
+(function(){
+  fetch('https://txgvz1-f9.myshopify.com/api/2026-07/graphql.json',{method:'POST',headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':'54c6a3b32b9989507f410a7d1913beb9'},
+    body:JSON.stringify({query:'{ product(id:"gid://shopify/Product/10722257076490"){ variants(first:1){nodes{availableForSale quantityAvailable}} } }'})})
+  .then(r=>r.json()).then(d=>{
+    const v=d?.data?.product?.variants?.nodes?.[0]; if(!v) return;
+    const n=Math.max(0,Math.min(30,v.quantityAvailable??30)); window.__leftP=n;
+    document.querySelectorAll('.left-p').forEach(e=>e.textContent=n);
+    document.querySelectorAll('.lbar-p').forEach(b=>b.style.width=Math.round(n/30*100)+'%');
+    if(!v.availableForSale||n===0) document.querySelectorAll('a[href*="54148074176778"]').forEach(b=>{b.textContent='Agotado';b.removeAttribute('href');b.style.opacity='.5'});
+  }).catch(()=>{});
+})();
+// Carpeta: sin contador; solo marca «Agotado» si Shopify no la vende
+(function(){
+  fetch('https://txgvz1-f9.myshopify.com/api/2026-07/graphql.json',{method:'POST',headers:{'Content-Type':'application/json','X-Shopify-Storefront-Access-Token':'54c6a3b32b9989507f410a7d1913beb9'},
+    body:JSON.stringify({query:'{ product(id:"gid://shopify/Product/10697124282634"){ variants(first:1){nodes{availableForSale quantityAvailable}} } }'})})
+  .then(r=>r.json()).then(d=>{
+    const v=d?.data?.product?.variants?.nodes?.[0]; if(!v) return;
+    if(!v.availableForSale){ document.querySelectorAll('a[href*="54036845396234"]').forEach(b=>{b.textContent='Agotado';b.removeAttribute('href');b.style.opacity='.5'}); const pp=document.getElementById('piloto'); if(pp&&window.__pick) window.__pick(pp); }
+  }).catch(()=>{});
+})();
+// Línea del hero: valoración media de las opiniones
+(function(){
+  window.__rv().then(d=>{const s=d.summary||{}; if(s.count) document.getElementById('rvline').textContent=String(s.rating).replace('.',',')+' · '+s.count+' opiniones · +16 creadores'}).catch(()=>{});
+})();
+// Demo: tick tasks one by one, then show the result. Loops.
+(function(){
+  const tasks=[...document.querySelectorAll('.task')], done=document.getElementById('done');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){tasks.forEach(t=>t.className='task on');done.classList.add('show');return;}
+  const order=tasks.map((_,k)=>k); let i=0;
+  function tick(){
+    if(i<order.length){ if(i>0) tasks[order[i-1]].className='task on'; tasks[order[i]].className='task run'; i++; setTimeout(tick,850); }
+    else { tasks.forEach(t=>t.className='task on'); done.classList.add('show');
+      setTimeout(()=>{tasks.forEach(t=>t.className='task');done.classList.remove('show');i=0;setTimeout(tick,600)},5000); }
+  }
+  setTimeout(tick,900);
+})();
+// Three-step flow: ideas + typing -> tasks + progress -> files ready. Loops.
+(function(){
+  const chips=[...document.querySelectorAll('.chip')], inp=document.querySelector('.finput'), out=document.getElementById('ftype');
+  const items=[...document.querySelectorAll('.fi')], bar=document.getElementById('fbar');
+  const card3=document.querySelector('.fcard.out'), files=[...document.querySelectorAll('.of')];
+  const text='Hazme un reel sobre la luz roja de debajo del ratón';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  function reset(){chips.forEach(c=>c.classList.remove('on'));inp.classList.remove('sent');out.textContent='';items.forEach(i=>i.classList.remove('on'));bar.style.width='0';card3.classList.remove('on');files.forEach(f=>f.classList.remove('on'));}
+  function finalState(){chips.forEach(c=>c.classList.add('on'));out.textContent=text;inp.classList.add('sent');items.forEach(i=>i.classList.add('on'));bar.style.width='100%';card3.classList.add('on');files.forEach(f=>f.classList.add('on'));}
+  if(reduce){finalState();return;}
+  async function run(){
+    for(;;){
+      reset(); await wait(500);
+      for(const c of chips){c.classList.add('on'); await wait(450);}
+      for(let k=1;k<=text.length;k++){out.textContent=text.slice(0,k); await wait(38);}
+      await wait(350); inp.classList.add('sent'); await wait(400);
+      for(let k=0;k<items.length;k++){items[k].classList.add('on'); bar.style.width=((k+1)/items.length*100)+'%'; await wait(650);}
+      card3.classList.add('on'); await wait(300);
+      for(const f of files){f.classList.add('on'); await wait(420);}
+      await wait(3200);
+    }
+  }
+  run();
+})();
+// ===== secciones de la web original (portar-secciones.py) =====
+// Reviews (same system as pullsecreto.com: stored pending until approved)
+(function(){
+  const $=id=>document.getElementById(id);
+  const form=$('rvForm'), list=$('rvList'), msg=$('rvMsg');
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stars=n=>'★'.repeat(Math.round(n))+'<span class="e">'+'★'.repeat(5-Math.round(n))+'</span>';
+  const fmt=d=>{try{return new Date(d).toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}};
+  function render(data){
+    const s=data.summary||{rating:0,count:0,bars:[0,0,0,0,0]}, rs=data.reviews||[];
+    $('rvAvg').textContent=s.count?String(s.rating).replace('.',','):'–';
+    $('rvStars').innerHTML=stars(s.rating||0);
+    $('rvCount').textContent=s.count?(s.count+(s.count===1?' opinión':' opiniones')):'Todavía no hay opiniones';
+    $('rvBars').innerHTML=[5,4,3,2,1].map((st,i)=>`<div class="rv-bar"><span>${st}★</span><div><i style="width:${s.count?(s.bars[i]/s.count*100):0}%"></i></div><span>${s.bars[i]||0}</span></div>`).join('');
+    list.innerHTML=rs.length?rs.map(r=>`<article class="rv"><div class="rv-h"><div class="rv-n">${esc(r.name)}${r.city?` <span>· ${esc(r.city)}</span>`:''}</div><div class="rv-d">${fmt(r.createdAt)}</div></div><div class="stars" style="margin-top:8px;font-size:15px">${stars(r.rating)}</div>${r.title?`<div class="rv-t">${esc(r.title)}</div>`:''}<p class="rv-b">${esc(r.body)}</p>${r.photos.length?`<div class="rv-ph">${r.photos.map(p=>`<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="" loading="lazy"></a>`).join('')}</div>`:''}</article>`).join('')
+      :'<div class="rv-empty">Todavía no hay opiniones. ¿Ya la tienes? Cuéntanos qué tal te va.</div>';
+  }
+  window.__rv().then(render).catch(()=>render({}));
+
+  let rating=0; const rate=[...$('rvRate').querySelectorAll('button')];
+  const paint=n=>rate.forEach(b=>b.classList.toggle('on',+b.dataset.v<=n));
+  rate.forEach(b=>{b.addEventListener('click',()=>{rating=+b.dataset.v;paint(rating)});b.addEventListener('mouseenter',()=>paint(+b.dataset.v))});
+  $('rvRate').addEventListener('mouseleave',()=>paint(rating));
+  $('rvOpen').addEventListener('click',()=>{form.classList.add('open');form.scrollIntoView({behavior:'smooth',block:'start'})});
+  $('rvCancel').addEventListener('click',()=>form.classList.remove('open'));
+
+  // Photos: resize in the browser to WebP (max 1280 px) so they stay small, like pullsecreto.com
+  let photos=[];
+  function shrink(file){return new Promise(res=>{const img=new Image();img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>res(b),'image/webp',.82);URL.revokeObjectURL(img.src)};img.onerror=()=>res(null);img.src=URL.createObjectURL(file)})}
+  $('rvPhotos').addEventListener('change',async e=>{photos=[];$('rvFiles').innerHTML='';for(const f of [...e.target.files].slice(0,3)){const b=await shrink(f);if(b){photos.push(b);const u=URL.createObjectURL(b);$('rvFiles').insertAdjacentHTML('beforeend',`<img src="${u}" alt="">`)}}});
+
+  const errors={invalid_review:'Revisa la valoración, el nombre y la opinión (mínimo 10 caracteres).',consent_required:'Marca la casilla para poder publicarla.',too_many:'Has enviado muchas opiniones hoy. Prueba mañana.',invalid_photo:'Alguna foto no es válida o pesa demasiado.'};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault(); msg.className='rv-msg'; msg.textContent='';
+    const fd=new FormData(form); fd.delete('photo'); fd.set('rating',String(rating));
+    if(!rating||!fd.get('name')||String(fd.get('body')).trim().length<10){msg.className='rv-msg err';msg.textContent=errors.invalid_review;return}
+    if(fd.get('consent')!=='on'){msg.className='rv-msg err';msg.textContent=errors.consent_required;return}
+    photos.forEach((b,i)=>fd.append('photo',b,`foto-${i+1}.webp`));
+    const btn=$('rvSend'); btn.disabled=true; btn.textContent='Enviando…';
+    try{
+      const r=await fetch('/api/reviews',{method:'POST',body:fd}); const d=await r.json().catch(()=>({}));
+      if(!r.ok) throw new Error(d.error||'default');
+      form.reset(); rating=0; paint(0); photos=[]; $('rvFiles').innerHTML='';
+      msg.className='rv-msg ok'; msg.textContent='¡Gracias! Tu opinión se publicará en cuanto la revisemos.';
+    }catch(err){msg.className='rv-msg err';msg.textContent=errors[err.message]||'No se ha podido enviar. Inténtalo de nuevo.'}
+    finally{btn.disabled=false;btn.textContent='Enviar opinión'}
+  });
+})();
+// Videos: play muted when on screen, pause when off screen
+(function(){
+  const vids=[...document.querySelectorAll('.orig video.autoplay')];
+  const play=v=>{const p=v.play();if(p)p.catch(()=>{})};
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?play(e.target):e.target.pause()}),{threshold:.25});
+    vids.forEach(v=>io.observe(v));
+  } else vids.forEach(play);
+  // Hero video: try to start WITH voice. If the browser blocks it, stay still on the poster
+  // with a big play button; one tap plays it from the start WITH voice.
+  const promo=document.getElementById('promo'), snd=document.getElementById('snd'), big=document.getElementById('bigplay');
+  const ui=()=>{snd.textContent=promo.muted?'🔇':'🔊';snd.setAttribute('aria-label',promo.muted?'Activar sonido':'Silenciar');snd.style.display=promo.paused?'none':'grid'};
+  function start(){promo.muted=false;promo.volume=1;promo.currentTime=0;const q=promo.play();big.classList.add('gone');if(q)q.then(ui).catch(()=>{big.classList.remove('gone')});ui()}
+  promo.muted=false;
+  ui(); // no se reproduce solo: el vídeo se descarga únicamente al pulsarlo (ahorra tráfico y carga antes)
+  big.addEventListener('click',start);
+  promo.addEventListener('click',()=>{if(promo.paused)start()});
+  promo.addEventListener('play',ui); promo.addEventListener('pause',ui);
+  snd.addEventListener('click',()=>{promo.muted=!promo.muted;if(!promo.muted&&promo.paused)start();ui()});
+})();
+// ===== fin secciones originales =====
+</script>
+</body>
+</html>

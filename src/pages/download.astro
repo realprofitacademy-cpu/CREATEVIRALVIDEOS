@@ -1,0 +1,222 @@
+---
+export const prerender = false;
+
+const sessionId = Astro.url.searchParams.get('session_id')?.trim() || '';
+const stripeKey = import.meta.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY;
+
+let status: 'paid' | 'unpaid' | 'missing' | 'error' = 'missing';
+let customerEmail = '';
+let errorMessage = '';
+
+if (!sessionId) {
+  status = 'missing';
+} else if (!stripeKey) {
+  status = 'error';
+  errorMessage = 'STRIPE_SECRET_KEY is not configured on the server.';
+} else {
+  try {
+    const res = await fetch(
+      `https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`,
+      {
+        headers: {
+          Authorization: `Bearer ${stripeKey}`,
+        },
+      }
+    );
+
+    if (!res.ok) {
+      status = 'unpaid';
+    } else {
+      const session = await res.json();
+      if (session.payment_status === 'paid') {
+        status = 'paid';
+        customerEmail = session.customer_details?.email || session.customer_email || '';
+      } else {
+        status = 'unpaid';
+      }
+    }
+  } catch {
+    status = 'error';
+    errorMessage = 'Could not verify payment with Stripe. Please try again.';
+  }
+}
+
+const zipUrl = `/api/download?session_id=${encodeURIComponent(sessionId)}&file=zip`;
+const pdfUrl = `/api/download?session_id=${encodeURIComponent(sessionId)}&file=pdf`;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Download · CreateViralVideo</title>
+  <link rel="icon" href="/crearvideoviral/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style is:inline>
+    :root {
+      --bg: #f6f6f4;
+      --card: #ffffff;
+      --ink: #0f1115;
+      --mut: #5d646d;
+      --line: #e7e8e6;
+      --acc: #ffc83d;
+      --acc2: #ffb800;
+      --acc-ink: #1a1405;
+      --ok: #14a44d;
+      --okbg: #e8f7ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    nav {
+      background: #0f1115;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      padding: 16px 24px;
+    }
+    .nav-in {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+    .logo img { width: 28px; height: 28px; border-radius: 6px; }
+    .logo i { font-style: normal; color: var(--acc); }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 40px 36px;
+      box-shadow: 0 20px 50px rgba(15, 17, 21, 0.06);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .badge.ok { background: var(--okbg); color: var(--ok); }
+    .badge.err { background: #fdecec; color: #c92a2a; }
+    h1 {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 32px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    p {
+      color: var(--mut);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--acc);
+      color: var(--acc-ink);
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: var(--acc2); transform: translateY(-1px); }
+    .btn.sec {
+      background: #0f1115;
+      color: #fff;
+    }
+    .btn.sec:hover { background: #232730; }
+    .note {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--mut);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-in">
+      <a href="/" class="logo">
+        <img src="/crearvideoviral/img/logo.png" alt="CreateViralVideo" />
+        <span>Create<i>ViralVideo</i></span>
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="box">
+      {status === 'paid' ? (
+        <>
+          <span class="badge ok">✓ Payment confirmed</span>
+          <h1>Your download is ready</h1>
+          <p>
+            Thank you for your purchase{customerEmail ? ` (${customerEmail})` : ''}.
+            Click below to download your CreateViralVideo package.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:12px;align-items:center;">
+            <a class="btn" style="width:100%;" href={zipUrl}>Download Skill &amp; Tools (ZIP · 5.9 MB)</a>
+            <a class="btn sec" style="width:100%;" href={pdfUrl}>Download Pro Guide (PDF · 1.7 MB)</a>
+          </div>
+          <p class="note">
+            This link is tied to your verified Stripe session and is limited to 3 downloads to prevent unauthorized sharing.
+          </p>
+        </>
+      ) : status === 'error' ? (
+        <>
+          <span class="badge err">Configuration error</span>
+          <h1>Verification unavailable</h1>
+          <p>{errorMessage}</p>
+          <a class="btn sec" href="/">Back to home</a>
+        </>
+      ) : (
+        <>
+          <span class="badge err">Access denied</span>
+          <h1>Valid purchase required</h1>
+          <p>
+            This download page is only available after completing a verified Stripe checkout.
+            If you already paid, please use the redirect link from your receipt.
+          </p>
+          <a class="btn sec" href="/">Back to home</a>
+        </>
+      )}
+    </div>
+  </main>
+</body>
+</html>

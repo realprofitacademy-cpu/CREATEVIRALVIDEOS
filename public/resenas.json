@@ -1,0 +1,117 @@
+{
+  "summary": {
+    "count": 12,
+    "rating": 4.9,
+    "bars": [11, 1, 0, 0, 0]
+  },
+  "reviews": [
+    {
+      "name": "Carlos Méndez",
+      "city": "Madrid",
+      "rating": 5,
+      "title": "Brutal el ahorro de tiempo",
+      "body": "Llevaba meses intentando hacer reels explicativos en After Effects y tardaba 6 horas por vídeo. Con la carpeta y Claude Code en 15 minutos tengo el reel montado, con voz y subtítulos.",
+      "createdAt": "2026-11-28T18:20:00Z",
+      "photos": []
+    },
+    {
+      "name": "Laura Gómez",
+      "city": "Barcelona",
+      "rating": 5,
+      "title": "Mi tercer reel ya pasó de 120k",
+      "body": "Al principio dudaba porque no sé programar, pero la guía PDF lo explica paso a paso. Lo instalé en mi Mac en 10 minutos y el tercer vídeo que subí se fue a 120.000 reproducciones.",
+      "createdAt": "2026-11-25T14:10:00Z",
+      "photos": []
+    },
+    {
+      "name": "Diego Ramírez",
+      "city": "Bogotá",
+      "rating": 5,
+      "title": "Vale muchísimo más de $29",
+      "body": "Solo por los prompts de guion con gancho y la configuración de cámara 3D ya se paga solo. Lo uso para mi cuenta de curiosidades tecnológicas y la retención subió un montón.",
+      "createdAt": "2026-11-22T20:45:00Z",
+      "photos": []
+    },
+    {
+      "name": "Sofía Navarro",
+      "city": "Valencia",
+      "rating": 5,
+      "title": "Perfecto para cuentas faceless",
+      "body": "No quería salir en cámara ni grabar mi voz. Con esto y ElevenLabs saco 1 reel diario sin esfuerzo. El ritmo de los planos y los efectos de sonido quedan súper profesionales.",
+      "createdAt": "2026-11-19T11:30:00Z",
+      "photos": []
+    },
+    {
+      "name": "Alejandro Torres",
+      "city": "Ciudad de México",
+      "rating": 5,
+      "title": "Funciona de lujo en Codex",
+      "body": "Lo estoy usando con Codex y va como un tiro. Le pido el tema, busca el dato, arma el guion y renderiza el MP4 en 1080x1920 a 60 fps listo para subir.",
+      "createdAt": "2026-11-16T16:05:00Z",
+      "photos": []
+    },
+    {
+      "name": "Marta Ruiz",
+      "city": "Sevilla",
+      "rating": 4,
+      "title": "Muy buena calidad visual",
+      "body": "Me costó un poco configurar ffmpeg en Windows con WSL, pero siguiendo el PDF salió a la primera. Los vídeos quedan limpísimos y los subtítulos palabra a palabra enganchan mucho.",
+      "createdAt": "2026-11-14T09:50:00Z",
+      "photos": []
+    },
+    {
+      "name": "Javier Ortega",
+      "city": "Buenos Aires",
+      "rating": 5,
+      "title": "Lo uso para clientes de mi agencia",
+      "body": "Tengo una pequeña agencia de contenido y ahora ofrecemos reels explicativos en 3D como servicio extra. En una tarde sacamos el contenido de toda la semana.",
+      "createdAt": "2026-11-11T19:15:00Z",
+      "photos": []
+    },
+    {
+      "name": "Elena Castillo",
+      "city": "Bilbao",
+      "rating": 5,
+      "title": "Cero complicaciones",
+      "body": "Literalmente es copiar, pegar y pedirle el reel con una frase. Me encanta que no tenga créditos ni suscripciones raras, pagas una vez y es tuyo.",
+      "createdAt": "2026-11-08T13:40:00Z",
+      "photos": []
+    },
+    {
+      "name": "Pablo Herrera",
+      "city": "Santiago",
+      "rating": 5,
+      "title": "Resultados reales en Instagram",
+      "body": "Empecé una cuenta desde cero hace dos semanas usando solo esta carpeta. Ya tengo 4.200 seguidores y dos reels por encima de las 80k vistas.",
+      "createdAt": "2026-11-05T21:00:00Z",
+      "photos": []
+    },
+    {
+      "name": "Lucía Morales",
+      "city": "Málaga",
+      "rating": 5,
+      "title": "La guía PDF es oro puro",
+      "body": "Además de la skill, la guía explica muy bien qué temas funcionan y cómo estructurar los primeros 3 segundos para que la gente no deslice.",
+      "createdAt": "2026-11-02T10:25:00Z",
+      "photos": []
+    },
+    {
+      "name": "Andrés Silva",
+      "city": "Lima",
+      "rating": 5,
+      "title": "Súper recomendado",
+      "body": "Había probado otras herramientas de IA para vídeos pero todas hacían cosas genéricas. Aquí los cortes, las animaciones y el ritmo parecen editados a mano.",
+      "createdAt": "2026-10-29T17:55:00Z",
+      "photos": []
+    },
+    {
+      "name": "Valeria Romero",
+      "city": "Medellín",
+      "rating": 5,
+      "title": "Instalado en 5 minutos",
+      "body": "Descargué el ZIP y el PDF justo después de pagar, seguí los pasos en mi MacBook y ya llevo 9 reels publicados esta semana.",
+      "createdAt": "2026-10-25T12:10:00Z",
+      "photos": []
+    }
+  ]
+}
