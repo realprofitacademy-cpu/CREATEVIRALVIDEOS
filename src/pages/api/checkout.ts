@@ -5,7 +5,7 @@ export const prerender = false;
 const STRIPE_PRICE_ID = 'price_1UieJxHAnHuL4gEXYgyMPhQQ';
 
 export const GET: APIRoute = async ({ url }) => {
-  const stripeKey = import.meta.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY;
+  const stripeKey = process.env.STRIPE_SECRET_KEY;
 
   if (!stripeKey) {
     return new Response('Missing STRIPE_SECRET_KEY in environment variables (.env)', {

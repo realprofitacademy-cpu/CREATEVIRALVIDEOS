@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ url }) => {
   const sessionId = url.searchParams.get('session_id')?.trim();
   const fileKey = url.searchParams.get('file')?.trim() || 'zip';
   const fileMeta = ALLOWED_FILES[fileKey];
-  const stripeKey = import.meta.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY;
+  const stripeKey = process.env.STRIPE_SECRET_KEY;
 
   if (!sessionId) {
     return new Response('Missing session_id', { status: 400 });
